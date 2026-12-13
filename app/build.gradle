@@ -93,7 +93,6 @@ android {
             matchingFallbacks = ['release']
             versionNameSuffix "-perf"
             debuggable false
-            profileable false
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
