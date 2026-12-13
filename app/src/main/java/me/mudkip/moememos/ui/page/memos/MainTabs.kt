@@ -21,23 +21,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Photo
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -397,7 +391,7 @@ fun LibraryTab(
                     modifier = Modifier.weight(1f),
                     label = stringResource(R.string.total_memories),
                     value = memosViewModel.memos.size.toString(),
-                    icon = Icons.Outlined.MenuBook
+                    icon = Icons.Outlined.GridView
                 )
                 LibraryStatCard(
                     modifier = Modifier.weight(1f),
@@ -422,7 +416,7 @@ fun LibraryTab(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     userScrollEnabled = false
                 ) {
-                    items(photos.take(8)) { (memo, resource) ->
+                    gridItems(photos.take(8)) { (memo, resource) ->
                         Box(
                             modifier = Modifier
                                 .aspectRatio(1f)
@@ -505,7 +499,7 @@ fun LibraryTab(
             LibraryActionRow(
                 title = stringResource(R.string.resources),
                 subtitle = "Browse all attachments and photographs.",
-                icon = Icons.Outlined.Photo,
+                icon = Icons.Outlined.PhotoLibrary,
                 onClick = onOpenResources
             )
         }
