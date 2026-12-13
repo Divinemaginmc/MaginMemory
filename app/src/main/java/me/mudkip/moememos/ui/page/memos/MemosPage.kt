@@ -6,9 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.CollectionsBookmark
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -172,7 +172,7 @@ fun MemosPage() {
 
 @Composable
 private fun tabIcon(tab: MainTab) = when (tab) {
-    MainTab.TIMELINE -> Icons.Outlined.AutoStories
+    MainTab.TIMELINE -> Icons.Outlined.MenuBook
     MainTab.CALENDAR -> Icons.Outlined.CalendarMonth
-    MainTab.LIBRARY -> Icons.Outlined.CollectionsBookmark
+    MainTab.LIBRARY -> Icons.Outlined.PhotoLibrary
 }

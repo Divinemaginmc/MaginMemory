@@ -17,6 +17,17 @@ def hasReleaseSigning = [
     releaseSigningKeyPassword
 ].every { it != null && !it.trim().isEmpty() }
 
+def perfSigningStoreFile = System.getenv("PERF_ANDROID_SIGNING_STORE_FILE")
+def perfSigningStorePassword = System.getenv("PERF_ANDROID_SIGNING_STORE_PASSWORD")
+def perfSigningKeyAlias = System.getenv("PERF_ANDROID_SIGNING_KEY_ALIAS")
+def perfSigningKeyPassword = System.getenv("PERF_ANDROID_SIGNING_KEY_PASSWORD")
+def hasPerfSigning = [
+    perfSigningStoreFile,
+    perfSigningStorePassword,
+    perfSigningKeyAlias,
+    perfSigningKeyPassword
+].every { it != null && !it.trim().isEmpty() }
+
 android {
     compileSdk = 37
     // Provides llvm-strip for native libraries bundled by AndroidX.
@@ -51,16 +62,45 @@ android {
                 keyPassword releaseSigningKeyPassword
             }
         }
+        perf {
+            if (hasPerfSigning) {
+                storeFile file(perfSigningStoreFile)
+                storePassword perfSigningStorePassword
+                keyAlias perfSigningKeyAlias
+                keyPassword perfSigningKeyPassword
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            versionNameSuffix "-debug"
+        }
         release {
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             crunchPngs = false
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE'
+            }
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
+            }
+        }
+        perf {
+            initWith release
+            matchingFallbacks = ['release']
+            versionNameSuffix "-perf"
+            debuggable false
+            profileable false
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasPerfSigning) {
+                signingConfig signingConfigs.perf
+            } else {
+                signingConfig signingConfigs.debug
             }
         }
     }

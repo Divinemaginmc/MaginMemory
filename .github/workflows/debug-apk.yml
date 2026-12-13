@@ -1,4 +1,4 @@
-name: Debug APK
+name: Android APK
 
 on:
   push:
@@ -15,11 +15,50 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
+
+      - name: Prepare perf test signing key
+        env:
+          PERF_KEYSTORE_B64: ${{ secrets.PERF_ANDROID_SIGNING_STORE_BASE64 }}
+          PERF_STORE_PASSWORD: ${{ secrets.PERF_ANDROID_SIGNING_STORE_PASSWORD }}
+          PERF_KEY_ALIAS: ${{ secrets.PERF_ANDROID_SIGNING_KEY_ALIAS }}
+          PERF_KEY_PASSWORD: ${{ secrets.PERF_ANDROID_SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -n "$PERF_KEYSTORE_B64" ]; then
+            echo "$PERF_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/perf-signing.keystore"
+            echo "PERF_ANDROID_SIGNING_STORE_FILE=$RUNNER_TEMP/perf-signing.keystore" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_STORE_PASSWORD=${PERF_STORE_PASSWORD}" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_KEY_ALIAS=${PERF_KEY_ALIAS}" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_KEY_PASSWORD=${PERF_KEY_PASSWORD}" >> "$GITHUB_ENV"
+          else
+            # Fallback: generates an installable perf APK. For a stable signing identity
+            # across runs (updatable installs), configure PERF_ANDROID_SIGNING_* secrets.
+            keytool -genkeypair -v \
+              -storetype PKCS12 \
+              -keystore "$RUNNER_TEMP/perf-signing.keystore" \
+              -alias perf \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android \
+              -keypass android \
+              -dname "CN=MaginMemory Perf,O=MaginMemory,C=KE"
+            echo "PERF_ANDROID_SIGNING_STORE_FILE=$RUNNER_TEMP/perf-signing.keystore" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_STORE_PASSWORD=android" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_KEY_ALIAS=perf" >> "$GITHUB_ENV"
+            echo "PERF_ANDROID_SIGNING_KEY_PASSWORD=android" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APKs
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          ./gradlew :app:assembleDebug :app:assemblePerf
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
         with:
           name: maginmemory-debug-apk
-          path: app/build/outputs/apk/**/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload perf APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: maginmemory-perf-apk
+          path: app/build/outputs/apk/perf/*.apk

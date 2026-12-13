@@ -28,7 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Collections
@@ -397,7 +397,7 @@ fun LibraryTab(
                     modifier = Modifier.weight(1f),
                     label = stringResource(R.string.total_memories),
                     value = memosViewModel.memos.size.toString(),
-                    icon = Icons.Outlined.AutoStories
+                    icon = Icons.Outlined.MenuBook
                 )
                 LibraryStatCard(
                     modifier = Modifier.weight(1f),
