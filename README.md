@@ -20,6 +20,4 @@ MaginMemory holds personal context without bloating the other apps. Short sessio
 
 MaginMemory is in early setup: locking down a green debug APK baseline first, then adding `unlock_at` time capsules, a daily `WorkManager` recall check, and text-only endpoint recaps one small commit at a time.
 
-## License & Attribution
-
-MaginMemory builds on **Moe Memos** and follows **GPL-3.0** requirements. Keep `LICENSE`, copyright notices, and source availability intact.
+ Keep `LICENSE` copyright notices, and source availability intact. ＼(^_^)／
