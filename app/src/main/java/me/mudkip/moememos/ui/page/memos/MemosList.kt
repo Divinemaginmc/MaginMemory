@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -142,7 +143,23 @@ fun MemosList(
         ) {
             if (filteredMemos.isEmpty() && archivedResults.isEmpty()) {
                 item(key = "empty") {
-                    Text(stringResource(R.string.no_memos), modifier = Modifier.padding(24.dp))
+                    androidx.compose.foundation.layout.Column(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 56.dp),
+                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = if (searchString.isNullOrBlank()) stringResource(R.string.no_memos) else stringResource(R.string.no_results),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.padding(top = 8.dp))
+                        Text(
+                            text = if (searchString.isNullOrBlank()) stringResource(R.string.empty_timeline_message) else stringResource(R.string.no_results_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
                 }
             }
             items(filteredMemos, key = { it.identifier }) { memo ->

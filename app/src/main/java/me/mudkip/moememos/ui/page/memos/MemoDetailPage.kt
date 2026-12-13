@@ -123,38 +123,47 @@ internal fun MemoDetailContent(memoIdentifier: String, onBack: () -> Unit) {
                 )
                 .verticalScroll(rememberScrollState())
         ) {
-            Row(
+            Column(
                 modifier = Modifier
-                    .padding(start = 15.dp, top = 10.dp, end = 15.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(start = 20.dp, top = 14.dp, end = 20.dp, bottom = 8.dp)
+                    .fillMaxWidth()
             ) {
+                val localDate = memo.date.atZone(java.time.ZoneId.systemDefault())
                 Text(
-                    DateUtils.getRelativeTimeSpanString(
-                        memo.date.toEpochMilli(),
-                        System.currentTimeMillis(),
-                        DateUtils.SECOND_IN_MILLIS
-                    ).toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.outline
+                    text = localDate.format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", java.util.Locale.getDefault())),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
-                if (currentAccount !is Account.Local && memo.needsSync) {
-                    Icon(
-                        imageVector = Icons.Outlined.CloudOff,
-                        contentDescription = R.string.memo_sync_pending.string,
-                        modifier = Modifier
-                            .padding(start = 5.dp)
-                            .size(20.dp),
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(4.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = localDate.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.getDefault())),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                }
-                if (userStateViewModel.currentUser?.defaultVisibility != memo.visibility) {
-                    Icon(
-                        imageVector = memo.visibility.icon,
-                        contentDescription = stringResource(memo.visibility.titleResource),
-                        modifier = Modifier
-                            .padding(start = 5.dp)
-                            .size(20.dp)
-                    )
+                    if (currentAccount !is Account.Local && memo.needsSync) {
+                        Icon(
+                            imageVector = Icons.Outlined.CloudOff,
+                            contentDescription = R.string.memo_sync_pending.string,
+                            modifier = Modifier.padding(start = 8.dp).size(18.dp),
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    if (userStateViewModel.currentUser?.defaultVisibility != memo.visibility) {
+                        Icon(
+                            imageVector = memo.visibility.icon,
+                            contentDescription = stringResource(memo.visibility.titleResource),
+                            modifier = Modifier.padding(start = 8.dp).size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (memo.pinned) {
+                        Text(
+                            text = "  ·  " + R.string.pinned_memories.string,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = me.mudkip.moememos.ui.theme.TimelessGold
+                        )
+                    }
                 }
             }
 

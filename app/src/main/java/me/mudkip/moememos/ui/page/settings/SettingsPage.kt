@@ -272,7 +272,7 @@ fun SettingsPage(
 
             item {
                 Text(
-                    R.string.preferences.string,
+                    R.string.appearance.string,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(24.dp, 10.dp),
@@ -295,6 +295,17 @@ fun SettingsPage(
                 ) {
                     showLanguageDialog = true
                 }
+            }
+
+            item {
+                Text(
+                    R.string.writing.string,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp, 10.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.outline
+                )
             }
 
             item {
@@ -323,6 +334,17 @@ fun SettingsPage(
             }
 
             item {
+                Text(
+                    R.string.rediscover.string,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp, 10.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.outline
+                )
+            }
+
+            item {
                 SettingSwitchItem(
                     icon = Icons.Outlined.Archive,
                     text = R.string.search_include_archived.string,
@@ -334,7 +356,7 @@ fun SettingsPage(
 
             item {
                 Text(
-                    R.string.security.string,
+                    R.string.privacy.string,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(24.dp, 10.dp),

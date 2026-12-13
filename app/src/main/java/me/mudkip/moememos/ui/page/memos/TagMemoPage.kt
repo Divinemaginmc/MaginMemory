@@ -1,10 +1,12 @@
 package me.mudkip.moememos.ui.page.memos
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import me.mudkip.moememos.ui.component.ActionIconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -12,9 +14,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import kotlinx.coroutines.launch
 import me.mudkip.moememos.R
+import me.mudkip.moememos.ext.popBackStackIfLifecycleIsResumed
 import me.mudkip.moememos.ext.string
 import me.mudkip.moememos.ui.page.common.RouteName
 
@@ -43,11 +47,15 @@ private fun TagMemoPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(tag) },
+                title = { Text("#$tag", style = androidx.compose.material3.MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     if (drawerState != null) {
                         ActionIconButton(label = R.string.menu.string, onClick = { scope.launch { drawerState.open() } }) {
                             Icon(Icons.Filled.Menu, contentDescription = R.string.menu.string)
+                        }
+                    } else {
+                        IconButton(onClick = { navController.popBackStackIfLifecycleIsResumed(androidx.lifecycle.compose.LocalLifecycleOwner.current) }) {
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = R.string.back.string)
                         }
                     }
                 },

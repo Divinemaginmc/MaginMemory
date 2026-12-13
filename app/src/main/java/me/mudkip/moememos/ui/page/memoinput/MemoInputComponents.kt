@@ -40,7 +40,9 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -84,11 +86,10 @@ internal fun MemoInputTopBar(
 ) {
     TopAppBar(
         title = {
-            if (isEditMode) {
-                Text(R.string.edit.string)
-            } else {
-                Text(R.string.compose.string)
-            }
+            Text(
+                text = if (isEditMode) R.string.edit.string else R.string.compose.string,
+                style = MaterialTheme.typography.titleLarge
+            )
         },
         navigationIcon = {
             ActionIconButton(label = stringResource(R.string.close), onClick = onClose) {
@@ -313,13 +314,22 @@ internal fun MemoInputEditor(
         OutlinedTextField(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp)
+                .padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
                 .weight(1f)
                 .focusRequester(focusRequester),
             value = text,
-            label = { Text(R.string.any_thoughts.string) },
+            placeholder = { Text(R.string.any_thoughts.string, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)) },
             onValueChange = onTextChange,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onBackground),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                cursorColor = MaterialTheme.colorScheme.primary
+            )
         )
 
         location?.let {
