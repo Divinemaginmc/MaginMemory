@@ -9,12 +9,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -37,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import androidx.window.core.layout.WindowSizeClass
 import me.mudkip.moememos.R
 import me.mudkip.moememos.ext.string
@@ -108,7 +105,7 @@ fun MemosPage() {
                     actions = {
                         if (tabs[selectedTab] == MainTab.TIMELINE) {
                             androidx.compose.material3.IconButton(onClick = { showTimeDial = true }) {
-                                Icon(Icons.Outlined.Schedule, contentDescription = stringResource(R.string.time_dial))
+                                Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.time_dial))
                             }
                         }
                         androidx.compose.material3.IconButton(onClick = { rootNavController.navigate(RouteName.SEARCH) }) {

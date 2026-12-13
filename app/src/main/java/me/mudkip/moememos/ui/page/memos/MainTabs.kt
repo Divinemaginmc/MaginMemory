@@ -28,9 +28,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Explore
+
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.Card
@@ -397,7 +397,7 @@ fun LibraryTab(
                     modifier = Modifier.weight(1f),
                     label = stringResource(R.string.favorites),
                     value = memosViewModel.memos.count { it.pinned }.toString(),
-                    icon = Icons.Outlined.BookmarkBorder
+                    icon = Icons.Outlined.PushPin
                 )
             }
         }
@@ -489,7 +489,7 @@ fun LibraryTab(
                 LibraryActionRow(
                     title = stringResource(R.string.explore),
                     subtitle = "Discover public memories from your server.",
-                    icon = Icons.Outlined.Explore,
+                    icon = Icons.Outlined.Home,
                     onClick = onOpenExplore
                 )
             }
