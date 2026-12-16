@@ -42,6 +42,7 @@ private fun TagMemoPageContent(
     onMemoClick: (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val lifecycleOwner = LocalLifecycleOwner.current
     val normalizedCurrentTag = remember(tag) { normalizeTag(tag) }
 
     Scaffold(
@@ -54,7 +55,7 @@ private fun TagMemoPageContent(
                             Icon(Icons.Filled.Menu, contentDescription = R.string.menu.string)
                         }
                     } else {
-                        IconButton(onClick = { navController.popBackStackIfLifecycleIsResumed(androidx.lifecycle.compose.LocalLifecycleOwner.current) }) {
+                        IconButton(onClick = { navController.popBackStackIfLifecycleIsResumed(lifecycleOwner) }) {
                             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = R.string.back.string)
                         }
                     }
